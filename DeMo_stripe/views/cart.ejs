@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Giỏ hàng của bạn - BookStore Demo">
+  <title>🛒 Giỏ Hàng | BookStore Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">Book<span>Store</span> Demo</span>
+      </a>
+
+      <nav class="nav">
+        <a href="/" class="nav-link">🏠 Trang Chủ</a>
+        <a href="/cart" class="cart-btn">
+          🛒 Giỏ Hàng
+          <span class="cart-badge <%= cartCount > 0 ? '' : 'empty' %>">
+            <%= cartCount %>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main">
+    <div class="cart-container">
+
+      <!-- Breadcrumb điều hướng -->
+      <nav class="breadcrumb">
+        <a href="/">Trang Chủ</a>
+        <span>›</span>
+        <span>Giỏ Hàng</span>
+      </nav>
+
+      <!-- Tiêu đề trang -->
+      <h1 class="page-title">🛒 Giỏ Hàng Của Bạn</h1>
+
+      <!-- ===== TRƯỜNG HỢP 1: Giỏ hàng TRỐNG ===== -->
+      <% if (cart.length === 0) { %>
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛒</div>
+          <h2>Giỏ hàng của bạn đang trống</h2>
+          <p style="color: #6b7280; margin-bottom: 1.5rem;">
+            Hãy khám phá các cuốn sách tuyệt vời của chúng tôi!
+          </p>
+          <a href="/" class="btn-back-shop">
+            📚 Xem Danh Sách Sách
+          </a>
+        </div>
+
+      <!-- ===== TRƯỜNG HỢP 2: Giỏ hàng CÓ SẢN PHẨM ===== -->
+      <% } else { %>
+
+        <!-- Bảng hiển thị sản phẩm trong giỏ -->
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Sản Phẩm</th>
+              <th>Đơn Giá</th>
+              <th>Số Lượng</th>
+              <th>Thành Tiền</th>
+              <th>Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% cart.forEach(function(item) { %>
+              <tr id="cart-row-<%= item.id %>">
+
+                <!-- Tên sách + tác giả -->
+                <td>
+                  <div class="cart-item-name">
+                    <span class="cart-item-cover"><%= item.cover %></span>
+                    <div>
+                      <div><%= item.title %></div>
+                      <div class="cart-item-author">✍️ <%= item.author %></div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Đơn giá -->
+                <td class="cart-item-price">
+                  <%= item.price.toLocaleString('vi-VN') %>đ
+                </td>
+
+                <!-- Số lượng -->
+                <td>
+                  <strong>x<%= item.quantity %></strong>
+                </td>
+
+                <!-- Thành tiền = đơn giá × số lượng -->
+                <td class="cart-item-total">
+                  <%= (item.price * item.quantity).toLocaleString('vi-VN') %>đ
+                </td>
+
+                <!-- Nút xóa sản phẩm khỏi giỏ -->
+                <td>
+                  <form action="/cart/remove" method="POST" style="display:inline;">
+                    <input type="hidden" name="bookId" value="<%= item.id %>">
+                    <button 
+                      type="submit" 
+                      class="btn-remove"
+                      id="remove-btn-<%= item.id %>"
+                      onclick="return confirm('Bạn chắc muốn xóa \'<%= item.title %>\' khỏi giỏ?')"
+                    >
+                      🗑️ Xóa
+                    </button>
+                  </form>
+                </td>
+
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+
+        <!-- Khu vực tổng tiền + nút thanh toán -->
+        <div class="cart-summary">
+
+          <!-- Hiển thị tổng tiền -->
+          <div class="cart-total-section">
+            <span class="cart-total-label">Tổng cộng (<%= cartCount %> sản phẩm)</span>
+            <span class="cart-total-amount">
+              <%= total.toLocaleString('vi-VN') %>đ
+            </span>
+            <!-- Quy đổi sang USD để tham khảo -->
+            <span class="cart-total-usd">
+              ≈ $<%= (total / 25000).toFixed(2) %> USD (Sandbox)
+            </span>
+          </div>
+
+          <!-- Form tạo phiên thanh toán Stripe -->
+          <form action="/stripe/create-checkout" method="POST" id="checkout-form">
+            <button 
+              type="submit" 
+              class="btn-checkout"
+              id="checkout-btn"
+              onclick="handleCheckout(this)"
+            >
+              <span class="stripe-icon">💳</span>
+              <span>Thanh Toán Với Stripe</span>
+              <div class="spinner"></div>
+            </button>
+          </form>
+
+        </div>
+
+        <!-- Thông tin thẻ test (chỉ môi trường sandbox) -->
+        <div class="test-card-info">
+          <strong>🧪 Thẻ Test Stripe (Sandbox Mode)</strong>
+          Số thẻ: <strong>4242 4242 4242 4242</strong> &nbsp;|&nbsp;
+          Hết hạn: <strong>12/34</strong> &nbsp;|&nbsp;
+          CVC: <strong>123</strong> &nbsp;|&nbsp;
+          Tên: Bất kỳ
+        </div>
+
+      <% } %>
+
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="stripe-badge">
+      💳 Powered by <strong>Stripe</strong>
+    </div>
+    <p>Môi trường <strong>Sandbox</strong> - Không có giao dịch thực</p>
+  </footer>
+
+  <script>
+    // Hiệu ứng loading khi nhấn thanh toán
+    function handleCheckout(btn) {
+      const form = document.getElementById('checkout-form');
+      btn.classList.add('loading');
+      btn.querySelector('span:nth-child(2)').textContent = 'Đang chuyển hướng...';
+    }
+  </script>
+
+</body>
+</html>
+<%# FILE: views/cart.ejs %>

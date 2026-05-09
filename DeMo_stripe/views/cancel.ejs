@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đã hủy thanh toán - BookStore Demo">
+  <title>❌ Đã Hủy Thanh Toán | BookStore Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">Book<span>Store</span> Demo</span>
+      </a>
+
+      <nav class="nav">
+        <a href="/" class="nav-link">🏠 Trang Chủ</a>
+        <a href="/cart" class="cart-btn">
+          🛒 Giỏ Hàng
+          <span class="cart-badge <%= cartCount > 0 ? '' : 'empty' %>">
+            <%= cartCount %>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main">
+    <div class="result-page">
+
+      <!-- Card hủy thanh toán -->
+      <div class="result-card cancel">
+
+        <!-- Icon hủy -->
+        <span class="result-icon">❌</span>
+
+        <!-- Tiêu đề -->
+        <h1>Đã Hủy Thanh Toán</h1>
+        <p class="subtitle">
+          Bạn đã hủy quá trình thanh toán.<br>
+          <strong>Không có khoản tiền nào bị trừ.</strong>
+        </p>
+
+        <!-- Thông tin -->
+        <div class="transaction-details">
+
+          <div class="detail-row">
+            <span class="detail-label">💳 Trạng Thái</span>
+            <span class="detail-value">
+              <span class="status-badge status-unpaid">✗ Đã Hủy</span>
+            </span>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-label">💰 Số Tiền Bị Trừ</span>
+            <span class="detail-value" style="color: #276749; font-weight: 700;">
+              0đ - Không mất tiền!
+            </span>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-label">🛒 Giỏ Hàng</span>
+            <span class="detail-value">Vẫn còn nguyên, bạn có thể thanh toán lại</span>
+          </div>
+
+        </div>
+
+        <!-- Các nút hành động -->
+        <div class="result-actions">
+
+          <!-- Quay lại giỏ hàng để thử lại -->
+          <a href="/cart" class="btn-primary">
+            🛒 Quay Lại Giỏ Hàng
+          </a>
+
+          <!-- Về trang chủ tiếp tục mua sắm -->
+          <a href="/" class="btn-secondary">
+            📚 Tiếp Tục Mua Sắm
+          </a>
+
+        </div>
+
+        <!-- Thông tin thẻ test -->
+        <div class="test-card-info">
+          <strong>💡 Gợi ý khi thanh toán</strong>
+          Dùng thẻ test: <strong>4242 4242 4242 4242</strong> &nbsp;|&nbsp;
+          Hết hạn: <strong>12/34</strong> &nbsp;|&nbsp;
+          CVC: <strong>123</strong>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="stripe-badge">
+      💳 Powered by <strong>Stripe</strong>
+    </div>
+    <p>Môi trường <strong>Sandbox</strong> - Không có giao dịch thực</p>
+  </footer>
+
+</body>
+</html>
+<%# FILE: views/cancel.ejs %>

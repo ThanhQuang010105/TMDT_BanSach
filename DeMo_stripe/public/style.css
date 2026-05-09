@@ -1,0 +1,896 @@
+/* ============================================================
+   FILE: public/style.css - Stylesheet chính của BookStore
+   Màu chủ đạo: #6772e5 (tím Stripe)
+   ============================================================ */
+
+/* ========== RESET & BASE ========== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --stripe-purple: #6772e5;
+  --stripe-purple-dark: #5469d4;
+  --stripe-purple-light: #8892e8;
+  --dark-bg: #1a1a2e;
+  --dark-secondary: #16213e;
+  --card-bg: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #6b7280;
+  --text-light: #ffffff;
+  --success-bg: #f0fff4;
+  --success-border: #68d391;
+  --success-text: #276749;
+  --cancel-bg: #fff5f5;
+  --cancel-border: #fc8181;
+  --cancel-text: #9b2c2c;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 40px rgba(103, 114, 229, 0.2);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: all 0.25s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #f5f6fb;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ========== HEADER (Sticky) ========== */
+.header {
+  background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-secondary) 100%);
+  color: var(--text-light);
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid var(--stripe-purple);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-light);
+  transition: var(--transition);
+}
+
+.logo:hover {
+  color: var(--stripe-purple-light);
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 0 8px rgba(103, 114, 229, 0.6));
+}
+
+.logo-text span {
+  color: var(--stripe-purple-light);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--text-light);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Nút giỏ hàng */
+.cart-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--stripe-purple);
+  color: var(--text-light);
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  box-shadow: 0 2px 10px rgba(103, 114, 229, 0.3);
+  border: none;
+  cursor: pointer;
+}
+
+.cart-btn:hover {
+  background: var(--stripe-purple-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(103, 114, 229, 0.5);
+}
+
+/* Badge số lượng giỏ hàng */
+.cart-badge {
+  background: #ff4757;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 1s ease infinite;
+}
+
+.cart-badge.empty {
+  background: rgba(255, 255, 255, 0.3);
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* ========== MAIN CONTENT ========== */
+.main {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 2.5rem 2rem;
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+  text-align: center;
+  padding: 3rem 2rem;
+  margin-bottom: 2.5rem;
+  background: linear-gradient(135deg, var(--dark-bg) 0%, #2d1b69 50%, var(--stripe-purple) 100%);
+  border-radius: 20px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(103, 114, 229, 0.15) 0%, transparent 60%);
+  animation: rotate 15s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  letter-spacing: -1px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  opacity: 0.85;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ========== SECTION TITLE ========== */
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(to right, var(--stripe-purple), transparent);
+  border-radius: 2px;
+}
+
+/* ========== BOOK GRID ========== */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+
+/* ========== BOOK CARD ========== */
+.book-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: var(--transition);
+  border: 1px solid rgba(103, 114, 229, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.book-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--stripe-purple), var(--stripe-purple-light));
+  transform: scaleX(0);
+  transition: var(--transition);
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(103, 114, 229, 0.2);
+}
+
+.book-card:hover::before {
+  transform: scaleX(1);
+}
+
+.book-cover {
+  font-size: 4.5rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  display: block;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  transition: var(--transition);
+}
+
+.book-card:hover .book-cover {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.book-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.book-author {
+  font-size: 0.875rem;
+  color: var(--stripe-purple);
+  font-weight: 500;
+}
+
+.book-description {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  flex: 1;
+  line-height: 1.5;
+}
+
+.book-price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--stripe-purple);
+  letter-spacing: -0.5px;
+}
+
+.book-price-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Form thêm vào giỏ hàng */
+.add-to-cart-form {
+  margin-top: auto;
+}
+
+.btn-add-cart {
+  width: 100%;
+  padding: 11px 20px;
+  background: linear-gradient(135deg, var(--stripe-purple), var(--stripe-purple-dark));
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(103, 114, 229, 0.3);
+}
+
+.btn-add-cart:hover {
+  background: linear-gradient(135deg, var(--stripe-purple-dark), #4253c4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(103, 114, 229, 0.5);
+}
+
+.btn-add-cart:active {
+  transform: translateY(0);
+}
+
+/* ========== TRANG GIỎ HÀNG ========== */
+.cart-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Bảng giỏ hàng */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.cart-table th {
+  background: linear-gradient(135deg, var(--dark-bg), var(--dark-secondary));
+  color: white;
+  padding: 1rem 1.2rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.cart-table td {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.cart-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cart-table tr:hover td {
+  background: #fafafe;
+}
+
+.cart-item-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-item-cover {
+  font-size: 2rem;
+}
+
+.cart-item-author {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.cart-item-price {
+  font-weight: 600;
+  color: var(--stripe-purple);
+}
+
+.cart-item-total {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Nút xóa */
+.btn-remove {
+  padding: 6px 14px;
+  background: #fff5f5;
+  color: #e53e3e;
+  border: 1px solid #fed7d7;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-remove:hover {
+  background: #e53e3e;
+  color: white;
+  border-color: #e53e3e;
+  transform: scale(1.02);
+}
+
+/* Khu vực tổng tiền và thanh toán */
+.cart-summary {
+  margin-top: 2rem;
+  background: white;
+  border-radius: var(--radius);
+  padding: 1.8rem 2rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 2px solid rgba(103, 114, 229, 0.15);
+}
+
+.cart-total-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cart-total-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cart-total-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -1px;
+}
+
+.cart-total-usd {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Nút thanh toán Stripe */
+.btn-checkout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--stripe-purple), var(--stripe-purple-dark));
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(103, 114, 229, 0.4);
+  letter-spacing: -0.2px;
+}
+
+.btn-checkout:hover {
+  background: linear-gradient(135deg, var(--stripe-purple-dark), #4253c4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(103, 114, 229, 0.5);
+}
+
+.btn-checkout:active {
+  transform: translateY(0);
+}
+
+.btn-checkout .stripe-icon {
+  font-size: 1.3rem;
+}
+
+/* Giỏ hàng trống */
+.cart-empty {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-empty-icon {
+  font-size: 5rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.5;
+}
+
+.cart-empty h2 {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.btn-back-shop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: var(--stripe-purple);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-back-shop:hover {
+  background: var(--stripe-purple-dark);
+  transform: translateY(-1px);
+}
+
+/* ========== TRANG THÀNH CÔNG ========== */
+.result-page {
+  max-width: 650px;
+  margin: 2rem auto;
+}
+
+.result-card {
+  background: white;
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  border: 2px solid var(--success-border);
+}
+
+.result-card.cancel {
+  border-color: var(--cancel-border);
+}
+
+.result-icon {
+  font-size: 5rem;
+  margin-bottom: 1.5rem;
+  display: block;
+  animation: bounceIn 0.6s ease;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.result-card h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: var(--success-text);
+}
+
+.result-card.cancel h1 {
+  color: var(--cancel-text);
+}
+
+.result-card > p.subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+/* Chi tiết giao dịch */
+.transaction-details {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.result-card.cancel .transaction-details {
+  background: var(--cancel-bg);
+  border-color: var(--cancel-border);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.detail-value.highlight {
+  color: var(--stripe-purple);
+  font-size: 1.1rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-paid {
+  background: #c6f6d5;
+  color: #276749;
+}
+
+.status-unpaid {
+  background: #fed7d7;
+  color: #9b2c2c;
+}
+
+.session-id {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+  background: rgba(0,0,0,0.04);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* Buttons kết quả */
+.result-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.btn-primary {
+  padding: 12px 28px;
+  background: linear-gradient(135deg, var(--stripe-purple), var(--stripe-purple-dark));
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(103, 114, 229, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--stripe-purple-dark), #4253c4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(103, 114, 229, 0.5);
+}
+
+.btn-secondary {
+  padding: 12px 28px;
+  background: white;
+  color: var(--stripe-purple);
+  border: 2px solid var(--stripe-purple);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-secondary:hover {
+  background: var(--stripe-purple);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Thẻ test info */
+.test-card-info {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  color: #1e40af;
+}
+
+.test-card-info strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--dark-bg);
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  padding: 1.5rem 2rem;
+  font-size: 0.875rem;
+  margin-top: auto;
+  border-top: 2px solid rgba(103, 114, 229, 0.3);
+}
+
+.footer strong {
+  color: var(--stripe-purple-light);
+}
+
+.footer .stripe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(103, 114, 229, 0.15);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin: 8px 0;
+  font-weight: 500;
+}
+
+/* ========== BREADCRUMB ========== */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a {
+  color: var(--stripe-purple);
+  font-weight: 500;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .books-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem 0;
+    gap: 0.8rem;
+  }
+
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .cart-summary {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .btn-checkout {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cart-table th:nth-child(3),
+  .cart-table td:nth-child(3) {
+    display: none;
+  }
+
+  .result-card {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 1.5rem 1rem;
+  }
+
+  .hero {
+    padding: 2rem 1rem;
+  }
+}
+
+/* ========== LOADING ANIMATION ========== */
+.btn-checkout.loading {
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: none;
+}
+
+.btn-checkout.loading .spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* FILE: public/style.css */

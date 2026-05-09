@@ -1,0 +1,23 @@
+# ============================================================
+# FILE: .gitignore - Bỏ qua các file nhạy cảm và không cần thiết
+# ============================================================
+
+# Biến môi trường - QUAN TRỌNG: Không bao giờ commit file này!
+.env
+
+# Thư mục node_modules - Rất nặng, không cần commit
+node_modules/
+
+# Log files
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# FILE: .gitignore

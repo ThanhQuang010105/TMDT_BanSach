@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thanh toán thành công - BookStore Demo">
+  <title>✅ Thanh Toán Thành Công | BookStore Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">Book<span>Store</span> Demo</span>
+      </a>
+
+      <nav class="nav">
+        <a href="/" class="nav-link">🏠 Trang Chủ</a>
+        <a href="/cart" class="cart-btn">
+          🛒 Giỏ Hàng
+          <span class="cart-badge empty"><%= cartCount %></span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main">
+    <div class="result-page">
+
+      <!-- Card thành công -->
+      <div class="result-card">
+
+        <!-- Icon thành công -->
+        <span class="result-icon">✅</span>
+
+        <!-- Tiêu đề -->
+        <h1>Thanh Toán Thành Công!</h1>
+        <p class="subtitle">
+          Cảm ơn bạn đã mua sách tại BookStore Demo.<br>
+          Đơn hàng của bạn đã được xác nhận.
+        </p>
+
+        <!-- Chi tiết giao dịch lấy từ Stripe API -->
+        <div class="transaction-details">
+
+          <!-- Email khách hàng -->
+          <div class="detail-row">
+            <span class="detail-label">📧 Email</span>
+            <span class="detail-value">
+              <% if (stripeSession.customer_details && stripeSession.customer_details.email) { %>
+                <%= stripeSession.customer_details.email %>
+              <% } else { %>
+                Không có thông tin
+              <% } %>
+            </span>
+          </div>
+
+          <!-- Tổng tiền thanh toán (từ Stripe, đơn vị cents) -->
+          <div class="detail-row">
+            <span class="detail-label">💰 Tổng Tiền</span>
+            <span class="detail-value highlight">
+              $<%= (stripeSession.amount_total / 100).toFixed(2) %> USD
+              <% if (stripeSession.amount_total) { %>
+                <small style="font-weight: 400; color: #6b7280;">
+                  (≈ <%= Math.round(stripeSession.amount_total / 100 * 25000).toLocaleString('vi-VN') %>đ)
+                </small>
+              <% } %>
+            </span>
+          </div>
+
+          <!-- Trạng thái thanh toán -->
+          <div class="detail-row">
+            <span class="detail-label">📊 Trạng Thái</span>
+            <span class="detail-value">
+              <% if (stripeSession.payment_status === 'paid') { %>
+                <span class="status-badge status-paid">✓ Đã Thanh Toán</span>
+              <% } else { %>
+                <span class="status-badge status-unpaid">⏳ <%= stripeSession.payment_status %></span>
+              <% } %>
+            </span>
+          </div>
+
+          <!-- Loại tiền tệ -->
+          <div class="detail-row">
+            <span class="detail-label">💱 Tiền Tệ</span>
+            <span class="detail-value">
+              <%= stripeSession.currency ? stripeSession.currency.toUpperCase() : 'USD' %>
+            </span>
+          </div>
+
+          <!-- Mã phiên giao dịch -->
+          <div class="detail-row">
+            <span class="detail-label">🔑 Mã Giao Dịch</span>
+            <span class="session-id"><%= stripeSession.id %></span>
+          </div>
+
+        </div>
+
+        <!-- Thông báo sandbox -->
+        <div class="test-card-info">
+          <strong>🧪 Lưu ý: Đây là giao dịch Sandbox</strong>
+          Không có tiền thực sự bị trừ. Đây chỉ là môi trường thử nghiệm Stripe.
+        </div>
+
+        <!-- Các nút hành động -->
+        <div class="result-actions">
+          <a href="/" class="btn-primary">
+            📚 Tiếp Tục Mua Sắm
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="stripe-badge">
+      💳 Powered by <strong>Stripe</strong>
+    </div>
+    <p>Môi trường <strong>Sandbox</strong> - Không có giao dịch thực</p>
+  </footer>
+
+</body>
+</html>
+<%# FILE: views/success.ejs %>

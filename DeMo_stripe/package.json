@@ -1,0 +1,20 @@
+{
+  "name": "bookstore-demo",
+  "version": "1.0.0",
+  "description": "Website bán sách tích hợp Stripe Checkout - Node.js + Express + EJS",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": ["bookstore", "stripe", "express", "ejs", "nodejs"],
+  "author": "BookStore Demo",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "stripe": "^16.0.0"
+  }
+}
